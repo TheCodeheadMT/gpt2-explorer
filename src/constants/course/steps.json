@@ -314,6 +314,10 @@
    ],
    "lessons": [
     {
+     "n": 1,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/01/shannon_gpt_2_language_model.html"
+    },
+    {
      "n": 5,
      "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/05/probability_information_theory_language.html"
     },
@@ -340,6 +344,10 @@
     "⑪ Loss / sampling"
    ],
    "lessons": [
+    {
+     "n": 1,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/01/shannon_gpt_2_language_model.html"
+    },
     {
      "n": 4,
      "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/04/calculus_learning_derivatives_gradients_chain.html"
@@ -383,6 +391,10 @@
     "⑪ Loss / sampling"
    ],
    "lessons": [
+    {
+     "n": 1,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/01/shannon_gpt_2_language_model.html"
+    },
     {
      "n": 4,
      "url": "https://thecodeheadmt.github.io/AI_Engineer/main/lessons/04/calculus_learning_derivatives_gradients_chain.html"
