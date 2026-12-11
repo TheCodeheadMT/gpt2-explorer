@@ -5,6 +5,9 @@
 	import InputForm from '~/components/InputForm.svelte';
 	import { ga } from '~/utils/event';
 	import Sampling from '~/components/Sampling.svelte';
+	import { base } from '$app/paths';
+	import { isWTGPT } from '~/store';
+	import steps from '~/constants/course/steps.json';
 
 	export let isActive;
 
@@ -14,7 +17,12 @@
 
 <div class="top-bar flex w-full items-center gap-4 px-10 py-2 pb-3" class:active={isActive}>
 	<div class="logo text-bold text-gray-700" data-click="logo">
-		T<span class="small">RANSFORMER</span> E<span class="small">XPLAINER</span>
+		GPT-2 E<span class="small">XPLORER</span>
+		<div class="course-sub">
+			<a href={steps.bookUrl} target="_blank">AI Engineering</a> ·
+			<a href={`${base}/`} class:current={!$isWTGPT}>GPT-2</a> |
+			<a href={`${base}/wt-gpt`} class:current={$isWTGPT}>WT-GPT</a>
+		</div>
 	</div>
 	<div class="inputs flex grow items-center">
 		<div class="input-wrapper w-full" class:active={isActive}>
@@ -90,6 +98,15 @@
 </div>
 
 <style lang="scss">
+	.course-sub {
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: #6b7280;
+		white-space: nowrap;
+		a { text-decoration: underline; }
+		a.current { color: #dd6b20; font-weight: 700; text-decoration: none; }
+	}
 	.top-bar {
 		background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 60%, rgba(255, 255, 255, 0) 100%);
 		.input-wrapper {

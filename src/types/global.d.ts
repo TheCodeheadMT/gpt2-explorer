@@ -18,6 +18,8 @@ type ModelMetaData = {
 	attention_head_num: number;
 	dimension: number;
 	chunkTotal?: number;
+	vocab_size?: number;
+	block_size?: number;
 };
 
 type HighlightedToken = {

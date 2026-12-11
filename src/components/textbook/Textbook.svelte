@@ -12,6 +12,19 @@
 	} from '~/store';
 	import { textPages } from '~/utils/textbookPages';
 	import TextbookCard from './TextbookCard.svelte';
+	import { onMount } from 'svelte';
+
+	// Course deep link: ?step=<id> opens the tour at that step, so a chapter
+	// section can link straight to the part of the model it teaches.
+	onMount(() => {
+		const step = new URLSearchParams(window.location.search).get('step');
+		const i = textPages.findIndex((p) => p.id === step);
+		if (i >= 0) {
+			isTextbookOpen.set(true);
+			textbookCurrentPage.set(i);
+			textbookCurrentPageId.set(textPages[i].id);
+		}
+	});
 
 	export let showTextCard: boolean = false;
 

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { modelMeta, tokens, rootRem } from '~/store';
+	// Course: vocabulary size from the model meta (7 for WT-GPT).
+	$: vocabLabel = ($modelMeta.vocab_size ?? 50257).toLocaleString('en-US');
 	import * as d3 from 'd3';
 	import { gsap } from '~/utils/gsap';
 	import Matrix from '~/components/common/Matrix.svelte';
@@ -360,7 +362,7 @@
 				/>
 			</div>
 
-			<div class="size">({$modelMeta.dimension}, 50,257)</div>
+			<div class="size">({$modelMeta.dimension}, {vocabLabel})</div>
 		</div>
 		<div class="operator"><div class="symbol plus">+</div></div>
 		<div class="matrix flex flex-col items-center">
@@ -380,7 +382,7 @@
 				colorScale={weightColorScale}
 				highlightRow={highlightCol}
 			/>
-			<div class="size">(50,257)</div>
+			<div class="size">({vocabLabel})</div>
 		</div>
 		<div class="operator"><div class="symbol equal">=</div></div>
 		<div class="matrix flex flex-col items-center">
@@ -405,7 +407,7 @@
 					{highlightRow}
 				/>
 			</div>
-			<div class="size">(1, 50,257)</div>
+			<div class="size">(1, {vocabLabel})</div>
 		</div>
 	</div>
 	<div class="formula">

@@ -1,0 +1,490 @@
+{
+ "bookUrl": "https://thecodeheadmt.github.io/AI_Engineer",
+ "explorerUrl": "https://thecodeheadmt.github.io/gpt2-explorer",
+ "steps": {
+  "what-is-transformer": {
+   "components": [],
+   "lessons": []
+  },
+  "how-transformers-work": {
+   "components": [
+    "Input text",
+    "Generation loop"
+   ],
+   "lessons": [
+    {
+     "n": 17,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/17/tokenization_byte_pair_encoding.html"
+    },
+    {
+     "n": 28,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/28/decoding_language_model_generates_text.html"
+    },
+    {
+     "n": 32,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/32/data_pretraining.html"
+    }
+   ]
+  },
+  "transformer-architecture": {
+   "components": [
+    "④ Transformer block"
+   ],
+   "lessons": [
+    {
+     "n": 18,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/18/sequence_models_their_limits_rnns.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 35,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/35/scaling_laws.html"
+    }
+   ]
+  },
+  "embedding": {
+   "components": [
+    "① Tokenizer",
+    "② Token embedding",
+    "③ Position embedding"
+   ],
+   "lessons": [
+    {
+     "n": 2,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/02/linear_algebra_i_vectors_dot.html"
+    },
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 13,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/13/embeddings_neural_probabilistic_language_model.html"
+    },
+    {
+     "n": 17,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/17/tokenization_byte_pair_encoding.html"
+    },
+    {
+     "n": 24,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/24/positional_information.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 32,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/32/data_pretraining.html"
+    }
+   ]
+  },
+  "token-embedding": {
+   "components": [
+    "① Tokenizer",
+    "② Token embedding"
+   ],
+   "lessons": [
+    {
+     "n": 2,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/02/linear_algebra_i_vectors_dot.html"
+    },
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 13,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/13/embeddings_neural_probabilistic_language_model.html"
+    },
+    {
+     "n": 17,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/17/tokenization_byte_pair_encoding.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 32,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/32/data_pretraining.html"
+    }
+   ]
+  },
+  "positional-encoding": {
+   "components": [
+    "③ Position embedding"
+   ],
+   "lessons": [
+    {
+     "n": 2,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/02/linear_algebra_i_vectors_dot.html"
+    },
+    {
+     "n": 24,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/24/positional_information.html"
+    }
+   ]
+  },
+  "blocks": {
+   "components": [
+    "④ Transformer block"
+   ],
+   "lessons": [
+    {
+     "n": 18,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/18/sequence_models_their_limits_rnns.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 35,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/35/scaling_laws.html"
+    }
+   ]
+  },
+  "self-attention": {
+   "components": [
+    "⑥ Causal self-attention"
+   ],
+   "lessons": [
+    {
+     "n": 18,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/18/sequence_models_their_limits_rnns.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "qkv": {
+   "components": [
+    "⑥a Q, K, V projection"
+   ],
+   "lessons": [
+    {
+     "n": 21,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/21/attention_i_soft_lookup_scaled.html"
+    },
+    {
+     "n": 23,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/23/multi_head_attention.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "multi-head": {
+   "components": [
+    "⑥b/⑥g Split & concat heads"
+   ],
+   "lessons": [
+    {
+     "n": 23,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/23/multi_head_attention.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "masked-self-attention": {
+   "components": [
+    "⑥c Scores",
+    "⑥d Causal mask",
+    "⑥e Softmax"
+   ],
+   "lessons": [
+    {
+     "n": 2,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/02/linear_algebra_i_vectors_dot.html"
+    },
+    {
+     "n": 21,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/21/attention_i_soft_lookup_scaled.html"
+    },
+    {
+     "n": 22,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/22/self_attention_causal_masking.html"
+    },
+    {
+     "n": 34,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/34/efficient_training_ii_flashattention_compilation.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "output-concatenation": {
+   "components": [
+    "⑥f Weighted sum",
+    "⑥b/⑥g Split & concat heads",
+    "⑥h Output projection"
+   ],
+   "lessons": [
+    {
+     "n": 21,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/21/attention_i_soft_lookup_scaled.html"
+    },
+    {
+     "n": 22,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/22/self_attention_causal_masking.html"
+    },
+    {
+     "n": 23,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/23/multi_head_attention.html"
+    },
+    {
+     "n": 34,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/34/efficient_training_ii_flashattention_compilation.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "mlp": {
+   "components": [
+    "⑦ MLP",
+    "⑦a Expand",
+    "⑦b GELU",
+    "⑦c Project"
+   ],
+   "lessons": [
+    {
+     "n": 13,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/13/embeddings_neural_probabilistic_language_model.html"
+    },
+    {
+     "n": 14,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/14/training_dynamics_activations_initialization.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    }
+   ]
+  },
+  "output-logit": {
+   "components": [
+    "⑨ LM head"
+   ],
+   "lessons": [
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 38,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/38/base_model_assistant_fine_tuning.html"
+    }
+   ]
+  },
+  "output-probabilities": {
+   "components": [
+    "⑩ Softmax"
+   ],
+   "lessons": [
+    {
+     "n": 5,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/05/probability_information_theory_language.html"
+    },
+    {
+     "n": 11,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/11/statistical_language_models_n_grams.html"
+    },
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 28,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/28/decoding_language_model_generates_text.html"
+    },
+    {
+     "n": 37,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/37/evaluating_language_models.html"
+    }
+   ]
+  },
+  "temperature": {
+   "components": [
+    "⑪ Loss / sampling"
+   ],
+   "lessons": [
+    {
+     "n": 4,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/04/calculus_learning_derivatives_gradients_chain.html"
+    },
+    {
+     "n": 5,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/05/probability_information_theory_language.html"
+    },
+    {
+     "n": 6,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/06/optimization_loss_landscapes_gradient_descent.html"
+    },
+    {
+     "n": 11,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/11/statistical_language_models_n_grams.html"
+    },
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 16,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/16/generalization_overfitting_regularization_evaluation.html"
+    },
+    {
+     "n": 28,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/28/decoding_language_model_generates_text.html"
+    },
+    {
+     "n": 36,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/36/build_session_ii_pretraining_our.html"
+    },
+    {
+     "n": 37,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/37/evaluating_language_models.html"
+    }
+   ]
+  },
+  "sampling": {
+   "components": [
+    "⑪ Loss / sampling"
+   ],
+   "lessons": [
+    {
+     "n": 4,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/04/calculus_learning_derivatives_gradients_chain.html"
+    },
+    {
+     "n": 5,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/05/probability_information_theory_language.html"
+    },
+    {
+     "n": 6,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/06/optimization_loss_landscapes_gradient_descent.html"
+    },
+    {
+     "n": 11,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/11/statistical_language_models_n_grams.html"
+    },
+    {
+     "n": 12,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/12/bigram_model_as_neural_network.html"
+    },
+    {
+     "n": 16,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/16/generalization_overfitting_regularization_evaluation.html"
+    },
+    {
+     "n": 28,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/28/decoding_language_model_generates_text.html"
+    },
+    {
+     "n": 36,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/36/build_session_ii_pretraining_our.html"
+    },
+    {
+     "n": 37,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/37/evaluating_language_models.html"
+    }
+   ]
+  },
+  "residual": {
+   "components": [
+    "⑧ Residual stream"
+   ],
+   "lessons": [
+    {
+     "n": 15,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/15/normalization_residual_connections.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 39,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/39/interpretability_limitations_responsible_release.html"
+    }
+   ]
+  },
+  "layer-normalization": {
+   "components": [
+    "⑤ LayerNorm"
+   ],
+   "lessons": [
+    {
+     "n": 15,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/15/normalization_residual_connections.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 27,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/27/build_session_i_assembling_gpt.html"
+    }
+   ]
+  },
+  "dropout": {
+   "components": [
+    "④ Transformer block"
+   ],
+   "lessons": [
+    {
+     "n": 18,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/18/sequence_models_their_limits_rnns.html"
+    },
+    {
+     "n": 25,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/25/transformer_block_residual_stream.html"
+    },
+    {
+     "n": 26,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/26/gpt_architecture_gpt_1_gpt.html"
+    },
+    {
+     "n": 35,
+     "url": "https://thecodeheadmt.github.io/AI_Engineer/lessons/35/scaling_laws.html"
+    }
+   ]
+  }
+ }
+}

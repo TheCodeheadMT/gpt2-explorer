@@ -19,8 +19,17 @@
 		isOnBlockTransition,
 		blockIdx,
 		isTextbookOpen,
+		isWTGPT,
+		selectedModel,
+		inputTextExample,
+		gpt2Examples,
+		wtgptExamples,
+		tokens as tokenStore,
+		tokenIds,
 		userId
 	} from '~/store';
+	import wtgpt from '~/constants/course/wtgpt.json';
+	import CourseBanner from '~/components/course/CourseBanner.svelte';
 	import { PreTrainedTokenizer } from '@xenova/transformers';
 	import Sankey from '~/components/Sankey.svelte';
 	import Attention from '~/components/Attention.svelte';
@@ -34,7 +43,7 @@
 	import { base } from '$app/paths';
 	import * as ort from 'onnxruntime-web';
 
-	import { adjustTemperature, runModel, fakeRunWithCachedData } from '~/utils/data';
+	import { adjustTemperature, runModel, fakeRunWithCachedData, getProbabilities } from '~/utils/data';
 	import { fetchAndMergeChunks } from '~/utils/fetchChunks';
 	import WeightPopovers from '~/components/WeightPopovers.svelte';
 	import { fade } from 'svelte/transition';
@@ -44,6 +53,48 @@
 	import QKV from '~/components/QKV.svelte';
 	import Textbook from '~/components/textbook/Textbook.svelte';
 
+	// WT-GPT's tokenizer is its 7-word vocabulary, one token per word.
+	const wtTokenizer = {
+		encode: (text: string) => text.trim().split(/\s+/).map((w) => wtgpt.vocab.indexOf(w)),
+		decode: (ids: number[]) => ids.map((i) => wtgpt.vocab[i]).join(' ')
+	} as any;
+
+	// A WT-GPT run as the explorer expects it: exported numbers plus the
+	// probabilities its own sampler gives at the current temperature.
+	const wtExample = (i: number) => {
+		const ex = wtgpt.examples[i] as any;
+		return {
+			...ex,
+			...getProbabilities({
+				tokenizer: wtTokenizer,
+				logits: ex.logits,
+				temperature: $temperature,
+				sampling: $sampling
+			})
+		};
+	};
+
+	// Course: '/' shows GPT-2, '/wt-gpt' passes wt = true (see routes/wt-gpt).
+	export let wt = false;
+	isWTGPT.set(wt);
+	selectedModel.set(wt ? 'wt-gpt' : 'gpt2');
+	inputTextExample.set(wt ? wtgptExamples : gpt2Examples);
+	// Course deep link: ?ex=<example text> starts on that example, e.g.
+	// /wt-gpt?ex=contact+north+armor for Example 22.2.
+	const examples = wt ? wtgptExamples : gpt2Examples;
+	const exParam =
+		typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('ex') : null;
+	const startIdx = Math.max(0, examples.indexOf(exParam ?? ''));
+	selectedExampleIdx.set(startIdx);
+	inputText.set(examples[startIdx]);
+	if (wt) {
+		// The output panel needs probabilities before the first run; compute
+		// them from the exported logits with the explorer's own sampler.
+		modelData.set(wtExample(startIdx));
+		tokenStore.set(wtgpt.examples[startIdx].tokens);
+		tokenIds.set(wtgpt.examples[startIdx].tokenIds);
+	}
+
 	ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.0/dist/';
 	ort.env.logLevel = 'error';
 
@@ -52,6 +103,12 @@
 
 	// fetch model
 	onMount(async () => {
+		if (wt) {
+			// No network model: every run is exported from the course repo.
+			isFetchingModel.set(false);
+			active = true;
+			return subscribeInputs(wtTokenizer);
+		}
 		const gpt2Tokenizer = await AutoTokenizer.from_pretrained('Xenova/gpt2');
 		active = true;
 
@@ -103,7 +160,7 @@
 	const subscribeInputs = (tokenizer: PreTrainedTokenizer) => {
 		const runModelOrCache = () => {
 			if ($isFetchingModel || !$modelSession) {
-				const cachedData = cachedDataMap[$selectedExampleIdx];
+				const cachedData = wt ? wtExample($selectedExampleIdx) : cachedDataMap[$selectedExampleIdx];
 
 				fakeRunWithCachedData({
 					cachedData,
@@ -229,6 +286,9 @@
 		<BlockTransition />
 		{#if !$isMobile}
 			<Textbook showTextCard={$isTextbookOpen} />
+		{/if}
+		{#if wt}
+			<CourseBanner />
 		{/if}
 	</div>
 </div>

@@ -20,7 +20,8 @@
 		blockIdx,
 		temperature,
 		tokenIds,
-		userId
+		userId,
+		isWTGPT
 	} from '~/store';
 	import LoadingDots from './common/LoadingDots.svelte';
 	import classNames from 'classnames';
@@ -129,6 +130,7 @@
 
 	$: isLoading = $isFetchingModel || $isModelRunning;
 	$: disabled =
+		$isWTGPT ||
 		$isFetchingModel ||
 		// $isModelRunning ||
 		$expandedBlock.id !== null ||
@@ -150,7 +152,7 @@
 				Examples<ChevronDownOutline class="pointer-events-none h-4 w-4 text-gray-500" />
 			</button>
 			<Dropdown bind:open={dropdownOpen} class="example-dropdown">
-				{#each inputTextExample as text, index}
+				{#each $inputTextExample as text, index}
 					<DropdownItem
 						data-click={`dropdown-item-${index}`}
 						class={$selectedExampleIdx === index && 'active'}

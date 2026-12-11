@@ -4,6 +4,7 @@
 	import { textbookCurrentPage } from '~/store';
 	import { textPages } from '~/utils/textbookPages';
 	import TextbookNavigation from './TextbookNavigation.svelte';
+	import CourseStepInfo from '~/components/course/CourseStepInfo.svelte';
 
 	export let onClose: () => void;
 
@@ -260,6 +261,7 @@
 				</h3>
 				<Button color="light" size="xs" class="close-btn" on:click={handleClose}>✕</Button>
 			</div>
+			<CourseStepInfo stepId={textPages[$textbookCurrentPage].id} />
 		</div>
 		<div class="card-body">
 			<div class="text-carousel">

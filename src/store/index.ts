@@ -4,6 +4,7 @@ import tailwindConfig from '../../tailwind.config';
 import resolveConfig from 'tailwindcss/resolveConfig';
 import { ex0 } from '~/constants/examples';
 import { textPages } from '~/utils/textbookPages';
+import wtgpt from '~/constants/course/wtgpt.json';
 
 const { theme } = resolveConfig(tailwindConfig);
 
@@ -27,13 +28,19 @@ export const isModelRunning = writable(false);
 export const isFetchingModel = writable(true);
 export const isLoaded = writable(false);
 
-export const inputTextExample = [
+export const gpt2Examples = [
 	'Data visualization empowers users to',
 	'Artificial Intelligence is transforming the',
 	'As the spaceship was approaching the',
 	'On the deserted planet they discovered a',
 	'IEEE VIS conference highlights the'
 ];
+export const wtgptExamples: string[] = wtgpt.examples.map((e) => e.prompt);
+
+// Course: which model this page shows. '/' is GPT-2; '/wt-gpt' is the course's
+// hand-sized WT-GPT on the Watchtower Net (data exported from the course repo).
+export const isWTGPT = writable(false);
+export const inputTextExample = writable<string[]>(gpt2Examples);
 
 const initialExIdx = 0;
 export const selectedExampleIdx = writable<number>(initialExIdx);
@@ -47,9 +54,10 @@ export const tokens = writable<string[]>(ex0?.tokens);
 export const tokenIds = writable<number[]>(ex0?.tokenIds);
 
 export const modelMetaMap: Record<string, ModelMetaData> = {
-	gpt2: { layer_num: 12, attention_head_num: 12, dimension: 768, chunkTotal: 63 },
+	gpt2: { layer_num: 12, attention_head_num: 12, dimension: 768, chunkTotal: 63, vocab_size: 50257 },
 	'gpt2-medium': { layer_num: 24, attention_head_num: 16, dimension: 1024 },
-	'gpt2-large': { layer_num: 36, attention_head_num: 20, dimension: 1280 }
+	'gpt2-large': { layer_num: 36, attention_head_num: 20, dimension: 1280 },
+	'wt-gpt': wtgpt.meta
 };
 
 // selected token vector
@@ -70,7 +78,7 @@ export const expandedBlock = writable<ExpandedBlock>({ id: null });
 export const isExpandOrCollapseRunning = writable(false);
 
 // user input text
-export const inputText = writable(inputTextExample[initialExIdx]);
+export const inputText = writable(gpt2Examples[initialExIdx]);
 // export const tokens = derived(inputText, ($inputText) => $inputText.trim().split(' '));
 
 // selected model and meta data

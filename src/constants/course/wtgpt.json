@@ -1,0 +1,563 @@
+{
+ "meta": {
+  "layer_num": 1,
+  "attention_head_num": 2,
+  "dimension": 2,
+  "vocab_size": 7,
+  "block_size": 4
+ },
+ "vocab": [
+  "contact",
+  "clear",
+  "north",
+  "south",
+  "armor",
+  "over",
+  "<eot>"
+ ],
+ "embed": {
+  "contact": [
+   2,
+   1
+  ],
+  "clear": [
+   -2,
+   1
+  ],
+  "north": [
+   1,
+   2
+  ],
+  "south": [
+   -1,
+   2
+  ],
+  "armor": [
+   2,
+   -1
+  ],
+  "over": [
+   1,
+   -2
+  ],
+  "<eot>": [
+   -1,
+   -2
+  ]
+ },
+ "built": [
+  {
+   "component": "② Token embedding",
+   "lesson": 2
+  },
+  {
+   "component": "⑥ Causal self-attention, head 1",
+   "lesson": 22
+  }
+ ],
+ "prediction": "Bigram model from the Watchtower log (L11–L12), until the LM head ⑨ is built.",
+ "examples": [
+  {
+   "prompt": "contact north",
+   "tokens": [
+    "contact",
+    "north"
+   ],
+   "tokenIds": [
+    0,
+    2
+   ],
+   "logits": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -0.287682,
+    -1.386294,
+    -10.0
+   ],
+   "outputs": {
+    "block_0_attn_head_0_attn": {
+     "data": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_scaled": {
+     "data": [
+      [
+       1.0,
+       0.5
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_masked": {
+     "data": [
+      [
+       1.0,
+       null
+      ],
+      [
+       2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_softmax": {
+     "data": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.731059,
+       0.268941
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_dropout": {
+     "data": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.731059,
+       0.268941
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    }
+   }
+  },
+  {
+   "prompt": "clear north",
+   "tokens": [
+    "clear",
+    "north"
+   ],
+   "tokenIds": [
+    1,
+    2
+   ],
+   "logits": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -0.287682,
+    -1.386294,
+    -10.0
+   ],
+   "outputs": {
+    "block_0_attn_head_0_attn": {
+     "data": [
+      [
+       -1.0,
+       0.5
+      ],
+      [
+       -2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_scaled": {
+     "data": [
+      [
+       -1.0,
+       0.5
+      ],
+      [
+       -2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_masked": {
+     "data": [
+      [
+       -1.0,
+       null
+      ],
+      [
+       -2.0,
+       1.0
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_softmax": {
+     "data": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.047426,
+       0.952574
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    },
+    "block_0_attn_head_0_attn_dropout": {
+     "data": [
+      [
+       1.0,
+       0.0
+      ],
+      [
+       0.047426,
+       0.952574
+      ]
+     ],
+     "dims": [
+      2,
+      2
+     ],
+     "size": 4
+    }
+   }
+  },
+  {
+   "prompt": "contact north armor",
+   "tokens": [
+    "contact",
+    "north",
+    "armor"
+   ],
+   "tokenIds": [
+    0,
+    2,
+    4
+   ],
+   "logits": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    0.0,
+    -10.0
+   ],
+   "outputs": {
+    "block_0_attn_head_0_attn": {
+     "data": [
+      [
+       1.0,
+       0.5,
+       1.0
+      ],
+      [
+       2.0,
+       1.0,
+       2.0
+      ],
+      [
+       -1.0,
+       -0.5,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_scaled": {
+     "data": [
+      [
+       1.0,
+       0.5,
+       1.0
+      ],
+      [
+       2.0,
+       1.0,
+       2.0
+      ],
+      [
+       -1.0,
+       -0.5,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_masked": {
+     "data": [
+      [
+       1.0,
+       null,
+       null
+      ],
+      [
+       2.0,
+       1.0,
+       null
+      ],
+      [
+       -1.0,
+       -0.5,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_softmax": {
+     "data": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.731059,
+       0.268941,
+       0.0
+      ],
+      [
+       0.274069,
+       0.451863,
+       0.274069
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_dropout": {
+     "data": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.731059,
+       0.268941,
+       0.0
+      ],
+      [
+       0.274069,
+       0.451863,
+       0.274069
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    }
+   }
+  },
+  {
+   "prompt": "clear south over",
+   "tokens": [
+    "clear",
+    "south",
+    "over"
+   ],
+   "tokenIds": [
+    1,
+    3,
+    5
+   ],
+   "logits": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    0.0
+   ],
+   "outputs": {
+    "block_0_attn_head_0_attn": {
+     "data": [
+      [
+       -1.0,
+       -0.5,
+       0.5
+      ],
+      [
+       -2.0,
+       -1.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_scaled": {
+     "data": [
+      [
+       -1.0,
+       -0.5,
+       0.5
+      ],
+      [
+       -2.0,
+       -1.0,
+       1.0
+      ],
+      [
+       2.0,
+       1.0,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_masked": {
+     "data": [
+      [
+       -1.0,
+       null,
+       null
+      ],
+      [
+       -2.0,
+       -1.0,
+       null
+      ],
+      [
+       2.0,
+       1.0,
+       -1.0
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_softmax": {
+     "data": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.268941,
+       0.731059,
+       0.0
+      ],
+      [
+       0.705385,
+       0.259496,
+       0.035119
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    },
+    "block_0_attn_head_0_attn_dropout": {
+     "data": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.268941,
+       0.731059,
+       0.0
+      ],
+      [
+       0.705385,
+       0.259496,
+       0.035119
+      ]
+     ],
+     "dims": [
+      3,
+      3
+     ],
+     "size": 9
+    }
+   }
+  }
+ ]
+}
